@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mustafa Leblebici</title>
+  <script data-goatcounter="https://vesperacard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0b0b0b;
+      color: #f5f5f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #141414;
+      border: 1px solid #d4af37;
+      border-radius: 18px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #d4af37;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #1e1e1e;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid #333;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    .btn:hover, .btn:active {
+      border-color: #d4af37;
+      background: #252218;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37, #b59024);
+      color: #0b0b0b;
+      font-weight: 700;
+      border: none;
+    }
+    .iban-box {
+      margin-top: 18px;
+      padding: 14px;
+      background: #1a1a1a;
+      border: 1px dashed #d4af37;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .iban-title {
+      font-size: 12px;
+      color: #d4af37;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .iban-name {
+      font-size: 13px;
+      color: #e5e5e5;
+      margin-bottom: 4px;
+    }
+    .iban-no {
+      font-size: 13px;
+      font-family: monospace;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+    .copy-status {
+      font-size: 11px;
+      color: #4ade80;
+      margin-top: 6px;
+      display: none;
+    }
+    .footer {
+      margin-top: 24px;
+      font-size: 11px;
+      color: #666;
+      letter-spacing: 1px;
+    }
+    .footer a { color: #888; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>MUSTAFA LEBLEBİCİ</h1>
+
+    <a class="btn btn-gold" href="https://wa.me/905355187532" target="_blank">
+      WhatsApp İletişim
+    </a>
+
+    <a class="btn" href="https://www.instagram.com/mustafa.leblebicii/" target="_blank">
+      Instagram
+    </a>
+
+    <div class="iban-box" onclick="copyIban()">
+      <div class="iban-title">IBAN BİLGİSİ (Kopyalamak İçin Dokunun)</div>
+      <div class="iban-name">MUSTAFA LEBLEBİCİ</div>
+      <div class="iban-no" id="ibanText">TR37 0006 7010 0000 0046 4718 41</div>
+      <div class="copy-status" id="copyMsg">✓ IBAN Kopyalandı!</div>
+    </div>
+
+    <div class="footer">
+      Powered by <a href="https://vesperacard.github.io/kart/vespera/" target="_blank">VESPERA</a>
+    </div>
+  </div>
+
+  <script>
+    function copyIban() {
+      const iban = "TR370006701000000046471841";
+      navigator.clipboard.writeText(iban).then(() => {
+        const msg = document.getElementById("copyMsg");
+        msg.style.display = "block";
+        setTimeout(() => { msg.style.display = "none"; }, 2500);
+      });
+    }
+  </script>
+</body>
+</html>
