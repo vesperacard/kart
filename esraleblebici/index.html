@@ -50,8 +50,8 @@
         }
 
         .brand-logo {
-            width: 64px;
-            height: 64px;
+            width: 76px;
+            height: 76px;
             margin: 0 auto 16px;
             border: 1.5px solid var(--gold);
             border-radius: 50%;
@@ -59,15 +59,14 @@
             align-items: center;
             justify-content: center;
             background: rgba(212, 175, 55, 0.06);
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+            box-shadow: 0 0 22px rgba(212, 175, 55, 0.18);
+            padding: 6px;
         }
 
-        .brand-logo span {
-            font-family: 'Cinzel', serif;
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--gold);
-            letter-spacing: 1px;
+        .brand-logo svg {
+            width: 100%;
+            height: 100%;
+            display: block;
         }
 
         h1 {
@@ -248,7 +247,15 @@
 
     <div class="container">
         <div class="brand-logo">
-            <span>EL</span>
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="60" cy="60" r="53" stroke="#d4af37" stroke-width="1.6" stroke-opacity="0.85"/>
+                <!-- Kaligrafik E Harfi -->
+                <path d="M63 34 C65 27, 56 23, 50 28 C44 33, 45 43, 54 46 C40 48, 34 61, 41 70 C47 77, 59 73, 62 65 C64 60, 59 56, 55 60 C52 63, 54 69, 60 69" stroke="#d4af37" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- E ve L'yi bağlayan kavisli kuyruk -->
+                <path d="M54 46 C36 47, 17 58, 13 72" stroke="#d4af37" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Kaligrafik L Harfi -->
+                <path d="M77 32 C74 46, 68 68, 56 80 C51 85, 45 84, 46 79 C47 75, 54 75, 62 80 C72 86, 86 85, 98 73 C102 69, 104 64, 104 60" stroke="#d4af37" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
         </div>
         <h1>SALOON ESRA LEBLEBİCİ</h1>
         <p class="subtitle">Hair & Beauty Studio</p>
