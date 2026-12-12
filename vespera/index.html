@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VESPERA | Dijital Kart & Akıllı Çözümler</title>
+  <title>VESPERA</title>
   <!-- GoatCounter Analitik -->
   <script data-goatcounter="https://vesperacard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <style>
@@ -28,32 +28,36 @@
       border-radius: 20px;
       width: 100%;
       max-width: 380px;
-      padding: 32px 22px 24px;
+      padding: 36px 24px 28px;
       text-align: center;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
     }
     .title {
       color: #e2b842;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 700;
-      letter-spacing: 2px;
+      letter-spacing: 3px;
       margin-bottom: 6px;
     }
     .subtitle {
       color: #a8a8a8;
       font-size: 13px;
-      margin-bottom: 24px;
+      letter-spacing: 0.4px;
+      margin-bottom: 28px;
     }
     .btn {
       display: block;
       width: 100%;
-      padding: 14px 16px;
+      padding: 15px 16px;
       margin-bottom: 12px;
       border-radius: 12px;
       text-decoration: none;
       font-size: 14px;
       font-weight: 600;
       transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+    .btn:last-of-type {
+      margin-bottom: 0;
     }
     .btn:active {
       transform: scale(0.98);
@@ -67,69 +71,8 @@
       color: #f2f2f2;
       border: 1px solid #2a2a2a;
     }
-
-    /* Kesik Çizgili IBAN & İsim Kutusu */
-    .iban-box {
-      margin-top: 18px;
-      border: 1px dashed #a8882c;
-      border-radius: 12px;
-      padding: 14px 12px;
-      background-color: rgba(212, 175, 55, 0.02);
-    }
-    .iban-header {
-      color: #d4af37;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 10px;
-    }
-    .copy-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background-color: #181818;
-      border: 1px solid #292929;
-      border-radius: 8px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-    .copy-item:last-child {
-      margin-bottom: 0;
-    }
-    .copy-item:active {
-      transform: scale(0.99);
-    }
-    .copy-text {
-      font-size: 12.5px;
-      color: #f0f0f0;
-      font-weight: 500;
-      text-align: left;
-      letter-spacing: 0.3px;
-    }
-    .copy-badge {
-      font-size: 11px;
-      font-weight: 600;
-      color: #d4af37;
-      background-color: rgba(212, 175, 55, 0.12);
-      padding: 4px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-      margin-left: 8px;
-      transition: all 0.2s ease;
-    }
-    .copy-item.copied {
-      border-color: #2e7d32;
-      background-color: rgba(46, 125, 50, 0.12);
-    }
-    .copy-item.copied .copy-badge {
-      background-color: #2e7d32;
-      color: #ffffff;
-    }
-
     .footer {
-      margin-top: 22px;
+      margin-top: 26px;
       font-size: 11px;
       color: #6e6e6e;
     }
@@ -146,46 +89,11 @@
     <div class="title">VESPERA</div>
     <div class="subtitle">NFC & QR Akıllı Kart Çözümleri</div>
 
-    <!-- Mevcut WhatsApp Numaranı href İçine Yaz -->
-    <a href="https://wa.me/905000000000" class="btn btn-gold">WhatsApp İletişim & Sipariş</a>
+    <a href="https://wa.me/905303106620" class="btn btn-gold">WhatsApp İletişim</a>
     <a href="https://instagram.com/vesperacard" class="btn btn-dark">Instagram</a>
-
-    <!-- Ayrı Ayrı Kopyalanabilir IBAN Kutusu -->
-    <div class="iban-box">
-      <div class="iban-header">IBAN BİLGİSİ (Kopyalamak İçin Dokunun)</div>
-
-      <!-- İsim Satırı -->
-      <div class="copy-item" onclick="kopyala('Baran Kıraç Ateş', this, 'İsim Kopyalandı ✓')">
-        <span class="copy-text">Baran Kıraç Ateş</span>
-        <span class="copy-badge">İsim Kopyala</span>
-      </div>
-
-      <!-- IBAN Satırı (Kopyalanacak boşluksuz IBAN'ı tırnak içine yaz) -->
-      <div class="copy-item" onclick="kopyala('TR000000000000000000000000', this, 'IBAN Kopyalandı ✓')">
-        <span class="copy-text" style="font-size: 11.5px;">TR00 0000 0000 0000 0000 0000 00</span>
-        <span class="copy-badge">IBAN Kopyala</span>
-      </div>
-    </div>
 
     <div class="footer">Powered by <span>VESPERA</span></div>
   </div>
-
-  <script>
-    function kopyala(metin, kutuElement, basariMesaji) {
-      navigator.clipboard.writeText(metin).then(() => {
-        const badge = kutuElement.querySelector('.copy-badge');
-        const eskiMetin = badge.innerText;
-
-        kutuElement.classList.add('copied');
-        badge.innerText = basariMesaji;
-
-        setTimeout(() => {
-          kutuElement.classList.remove('copied');
-          badge.innerText = eskiMetin;
-        }, 2000);
-      });
-    }
-  </script>
 
 </body>
 </html>
