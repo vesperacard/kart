@@ -1,196 +1,344 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Saloon Esra Leblebici</title>
-  <!-- GoatCounter Analitik -->
-  <script data-goatcounter="https://vesperacard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-    body {
-      background-color: #080808;
-      color: #ffffff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 20px;
-    }
-    .card {
-      background-color: #111111;
-      border: 1px solid #d4af37;
-      border-radius: 20px;
-      width: 100%;
-      max-width: 380px;
-      padding: 32px 22px 24px;
-      text-align: center;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-    }
-    .title {
-      color: #e2b842;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      margin-bottom: 6px;
-    }
-    .subtitle {
-      color: #a8a8a8;
-      font-size: 13px;
-      margin-bottom: 24px;
-    }
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      transition: transform 0.15s ease, background-color 0.2s ease;
-    }
-    .btn:active {
-      transform: scale(0.98);
-    }
-    .btn-gold {
-      background-color: #cca235;
-      color: #0b0b0b;
-    }
-    .btn-dark {
-      background-color: #1c1c1c;
-      color: #f2f2f2;
-      border: 1px solid #2a2a2a;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SALOON ESRA LEBLEBİCİ | Dijital Kartvizit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script data-goatcounter="https://vesperacard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --card-bg: #121212;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-border: rgba(212, 175, 55, 0.35);
+            --text-main: #f5f5f5;
+            --text-muted: #9e9e9e;
+        }
 
-    /* Kesik Çizgili IBAN & İsim Kutusu */
-    .iban-box {
-      margin-top: 18px;
-      border: 1px dashed #a8882c;
-      border-radius: 12px;
-      padding: 14px 12px;
-      background-color: rgba(212, 175, 55, 0.02);
-    }
-    .iban-header {
-      color: #d4af37;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 10px;
-    }
-    .copy-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background-color: #181818;
-      border: 1px solid #292929;
-      border-radius: 8px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-    .copy-item:last-child {
-      margin-bottom: 0;
-    }
-    .copy-item:active {
-      transform: scale(0.99);
-    }
-    .copy-text {
-      font-size: 12.5px;
-      color: #f0f0f0;
-      font-weight: 500;
-      text-align: left;
-      letter-spacing: 0.3px;
-    }
-    .copy-badge {
-      font-size: 11px;
-      font-weight: 600;
-      color: #d4af37;
-      background-color: rgba(212, 175, 55, 0.12);
-      padding: 4px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-      margin-left: 8px;
-      transition: all 0.2s ease;
-    }
-    .copy-item.copied {
-      border-color: #2e7d32;
-      background-color: rgba(46, 125, 50, 0.12);
-    }
-    .copy-item.copied .copy-badge {
-      background-color: #2e7d32;
-      color: #ffffff;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    .footer {
-      margin-top: 22px;
-      font-size: 11px;
-      color: #6e6e6e;
-    }
-    .footer span {
-      color: #9e9e9e;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }
-  </style>
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% 0%, #1c1910 0%, #0a0a0a 70%);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card-bg);
+            border: 1px solid var(--gold-border);
+            border-radius: 24px;
+            padding: 36px 24px 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.08);
+            text-align: center;
+        }
+
+        .brand-logo {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px;
+            border: 1.5px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(212, 175, 55, 0.06);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .brand-logo span {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            color: var(--gold);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--gold-border);
+            border-radius: 14px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: all 0.25s ease;
+        }
+
+        .btn i {
+            font-size: 20px;
+            color: var(--gold);
+            transition: transform 0.25s ease;
+        }
+
+        .btn:hover, .btn:active {
+            background: rgba(212, 175, 55, 0.12);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .btn:hover i {
+            transform: scale(1.1);
+        }
+
+        .bank-box {
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid var(--gold-border);
+            border-radius: 16px;
+            padding: 18px 16px;
+            text-align: left;
+        }
+
+        .bank-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+
+        .copy-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .copy-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .copy-row:hover, .copy-row:active {
+            border-color: var(--gold-border);
+            background: rgba(212, 175, 55, 0.06);
+        }
+
+        .copy-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            overflow: hidden;
+        }
+
+        .copy-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .copy-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            word-break: break-all;
+        }
+
+        .iban-value {
+            font-size: 12px;
+            letter-spacing: 0.4px;
+            color: var(--gold-light);
+        }
+
+        .copy-icon {
+            color: var(--gold);
+            font-size: 15px;
+            flex-shrink: 0;
+            padding: 6px;
+        }
+
+        .footer {
+            margin-top: 24px;
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 1.5px;
+        }
+
+        .footer a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--gold);
+            color: #0a0a0a;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            white-space: nowrap;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
 </head>
 <body>
 
-  <div class="card">
-    <div class="title">SALOON ESRA LEBLEBİCİ</div>
-    <div class="subtitle">Güzellik & Saç Tasarım</div>
+    <div class="container">
+        <div class="brand-logo">
+            <span>EL</span>
+        </div>
+        <h1>SALOON ESRA LEBLEBİCİ</h1>
+        <p class="subtitle">Hair & Beauty Studio</p>
 
-    <!-- 1. WhatsApp (Altın Vurgulu) -->
-    <a href="https://wa.me/905000000000" class="btn btn-gold">WhatsApp Randevu & İletişim</a>
+        <div class="links">
+            <a href="https://wa.me/905380941282" target="_blank" rel="noopener" class="btn">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
 
-    <!-- 2. Sosyal Medya -->
-    <a href="https://instagram.com/saloon.esra.leblebici" class="btn btn-dark">Instagram</a>
-    <a href="https://instagram.com/saloon.esra.leblebici_hair" class="btn btn-dark">Instagram Hair</a>
-    <a href="#" class="btn btn-dark">TikTok</a>
+            <a href="https://www.instagram.com/saloon.esra.leblebici" target="_blank" rel="noopener" class="btn">
+                <i class="fa-brands fa-instagram"></i>
+                <span>Instagram</span>
+            </a>
 
-    <!-- 3. Google Değerlendirme -->
-    <a href="#" class="btn btn-dark">★ Google'da Bizi Değerlendirin</a>
+            <a href="https://www.instagram.com/saloon.esra.lebebici_hair" target="_blank" rel="noopener" class="btn">
+                <i class="fa-brands fa-instagram"></i>
+                <span>Instagram Hair</span>
+            </a>
 
-    <!-- 4. En Altta Ayrı Kopyalanabilir IBAN Kutusu -->
-    <div class="iban-box">
-      <div class="iban-header">IBAN BİLGİSİ (Kopyalamak İçin Dokunun)</div>
+            <a href="https://www.tiktok.com/@salon.esra.leblebici" target="_blank" rel="noopener" class="btn">
+                <i class="fa-brands fa-tiktok"></i>
+                <span>TikTok</span>
+            </a>
 
-      <div class="copy-item" onclick="kopyala('Esra Leblebici', this, 'İsim Kopyalandı ✓')">
-        <span class="copy-text">Esra Leblebici</span>
-        <span class="copy-badge">İsim Kopyala</span>
-      </div>
+            <a href="https://search.google.com/local/writereview?placeid=ChIJ_eHak4ffJxURUdIfv1Cw7so" target="_blank" rel="noopener" class="btn">
+                <i class="fa-brands fa-google"></i>
+                <span>Google Yorum</span>
+            </a>
+        </div>
 
-      <div class="copy-item" onclick="kopyala('TR820001500158007354612574', this, 'IBAN Kopyalandı ✓')">
-        <span class="copy-text" style="font-size: 11.5px;">TR82 0001 5001 5800 7354 6125 74</span>
-        <span class="copy-badge">IBAN Kopyala</span>
-      </div>
+        <div class="bank-box">
+            <div class="bank-header">
+                <i class="fa-solid fa-building-columns"></i>
+                <span>Ödeme / IBAN Bilgileri</span>
+            </div>
+
+            <div class="copy-row" onclick="copyText('Esra Leblebici', 'Alıcı adı kopyalandı')">
+                <div class="copy-info">
+                    <span class="copy-label">Alıcı Adı</span>
+                    <span class="copy-value">Esra Leblebici</span>
+                </div>
+                <i class="fa-regular fa-copy copy-icon"></i>
+            </div>
+
+            <div class="copy-row" onclick="copyText('TR820001500158007354612574', 'IBAN kopyalandı')">
+                <div class="copy-info">
+                    <span class="copy-label">IBAN</span>
+                    <span class="copy-value iban-value">TR82 0001 5001 5800 7354 6125 74</span>
+                </div>
+                <i class="fa-regular fa-copy copy-icon"></i>
+            </div>
+        </div>
+
+        <div class="footer">POWERED BY <a href="https://vesperacard.github.io/kart/vespera/" target="_blank" rel="noopener">VESPERA</a></div>
     </div>
 
-    <div class="footer">Powered by <span>VESPERA</span></div>
-  </div>
+    <div id="toast">Kopyalandı</div>
 
-  <script>
-    function kopyala(metin, kutuElement, basariMesaji) {
-      navigator.clipboard.writeText(metin).then(() => {
-        const badge = kutuElement.querySelector('.copy-badge');
-        const eskiMetin = badge.innerText;
+    <script>
+        function copyText(text, message) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => showToast(message));
+            } else {
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                textArea.style.position = "fixed";
+                textArea.style.left = "-9999px";
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(message);
+                } catch (err) {}
+                document.body.removeChild(textArea);
+            }
+        }
 
-        kutuElement.classList.add('copied');
-        badge.innerText = basariMesaji;
-
-        setTimeout(() => {
-          kutuElement.classList.remove('copied');
-          badge.innerText = eskiMetin;
-        }, 2000);
-      });
-    }
-  </script>
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.add("show");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2200);
+        }
+    </script>
 
 </body>
 </html>
