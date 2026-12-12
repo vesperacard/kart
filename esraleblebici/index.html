@@ -4,153 +4,191 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Saloon Esra Leblebici</title>
+  <!-- GoatCounter Analitik -->
   <script data-goatcounter="https://vesperacard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
     body {
-      background-color: #0b0b0b;
-      color: #f5f5f5;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #080808;
+      color: #ffffff;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      padding: 24px 16px;
+      padding: 20px;
     }
     .card {
-      width: 100%;
-      max-width: 400px;
-      background: #141414;
+      background-color: #111111;
       border: 1px solid #d4af37;
-      border-radius: 18px;
-      padding: 28px 20px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 380px;
+      padding: 32px 22px 24px;
       text-align: center;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
     }
-    h1 {
-      font-size: 21px;
+    .title {
+      color: #e2b842;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: 1.5px;
-      color: #d4af37;
+      letter-spacing: 0.8px;
       margin-bottom: 6px;
     }
     .subtitle {
+      color: #a8a8a8;
       font-size: 13px;
-      color: #a3a3a3;
       margin-bottom: 24px;
     }
     .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: block;
       width: 100%;
       padding: 14px 16px;
       margin-bottom: 12px;
-      background: #1e1e1e;
-      color: #ffffff;
-      text-decoration: none;
-      border: 1px solid #333;
       border-radius: 12px;
-      font-size: 15px;
-      font-weight: 500;
-      transition: all 0.2s ease;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.15s ease, background-color 0.2s ease;
     }
-    .btn:hover, .btn:active {
-      border-color: #d4af37;
-      background: #252218;
+    .btn:active {
+      transform: scale(0.98);
     }
     .btn-gold {
-      background: linear-gradient(135deg, #d4af37, #b59024);
+      background-color: #cca235;
       color: #0b0b0b;
-      font-weight: 700;
-      border: none;
     }
+    .btn-dark {
+      background-color: #1c1c1c;
+      color: #f2f2f2;
+      border: 1px solid #2a2a2a;
+    }
+
+    /* Kesik Çizgili Yeni IBAN & İsim Kutusu */
     .iban-box {
       margin-top: 18px;
-      padding: 14px;
-      background: #1a1a1a;
-      border: 1px dashed #d4af37;
+      border: 1px dashed #a8882c;
       border-radius: 12px;
-      cursor: pointer;
+      padding: 14px 12px;
+      background-color: rgba(212, 175, 55, 0.02);
     }
-    .iban-title {
-      font-size: 12px;
+    .iban-header {
       color: #d4af37;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .copy-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #181818;
+      border: 1px solid #292929;
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .copy-item:last-child {
+      margin-bottom: 0;
+    }
+    .copy-item:active {
+      transform: scale(0.99);
+    }
+    .copy-text {
+      font-size: 12.5px;
+      color: #f0f0f0;
+      font-weight: 500;
+      text-align: left;
+      letter-spacing: 0.3px;
+    }
+    .copy-badge {
+      font-size: 11px;
       font-weight: 600;
-      margin-bottom: 4px;
+      color: #d4af37;
+      background-color: rgba(212, 175, 55, 0.12);
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      margin-left: 8px;
+      transition: all 0.2s ease;
     }
-    .iban-name {
-      font-size: 13px;
-      color: #e5e5e5;
-      margin-bottom: 4px;
+    .copy-item.copied {
+      border-color: #2e7d32;
+      background-color: rgba(46, 125, 50, 0.12);
     }
-    .iban-no {
-      font-size: 13px;
-      font-family: monospace;
+    .copy-item.copied .copy-badge {
+      background-color: #2e7d32;
       color: #ffffff;
+    }
+
+    .footer {
+      margin-top: 22px;
+      font-size: 11px;
+      color: #6e6e6e;
+    }
+    .footer span {
+      color: #9e9e9e;
+      font-weight: 600;
       letter-spacing: 0.5px;
     }
-    .copy-status {
-      font-size: 11px;
-      color: #4ade80;
-      margin-top: 6px;
-      display: none;
-    }
-    .footer {
-      margin-top: 24px;
-      font-size: 11px;
-      color: #666;
-      letter-spacing: 1px;
-    }
-    .footer a { color: #888; text-decoration: none; }
   </style>
 </head>
 <body>
+
   <div class="card">
-    <h1>SALOON ESRA LEBLEBİCİ</h1>
+    <div class="title">SALOON ESRA LEBLEBİCİ</div>
     <div class="subtitle">Güzellik & Saç Tasarım</div>
 
-    <a class="btn btn-gold" href="https://search.google.com/local/writereview?placeid=ChIJ_eHak4ffJxURUdIfv1Cw7so" target="_blank">
-      ★ Google'da Bizi Değerlendirin
-    </a>
+    <!-- Mevcut Google, WhatsApp ve TikTok Linklerini Buraya Ekle -->
+    <a href="#" class="btn btn-gold">★ Google'da Bizi Değerlendirin</a>
+    <a href="https://wa.me/905000000000" class="btn btn-dark">WhatsApp Randevu & İletişim</a>
+    <a href="https://instagram.com/saloon.esra.leblebici" class="btn btn-dark">Instagram</a>
+    <a href="https://instagram.com/saloon.esra.leblebici_hair" class="btn btn-dark">Instagram Hair</a>
+    <a href="#" class="btn btn-dark">TikTok</a>
 
-    <a class="btn" href="https://wa.me/905380941282" target="_blank">
-      WhatsApp Randevu & İletişim
-    </a>
+    <!-- Ayrı Ayrı Kopyalanabilir IBAN Kutusu -->
+    <div class="iban-box">
+      <div class="iban-header">IBAN BİLGİSİ (Kopyalamak İçin Dokunun)</div>
 
-    <a class="btn" href="https://www.instagram.com/saloon.esra.leblebici/" target="_blank">
-      Instagram • @saloon.esra.leblebici
-    </a>
+      <!-- İsim Satırı -->
+      <div class="copy-item" onclick="kopyala('Esra Leblebici', this, 'İsim Kopyalandı ✓')">
+        <span class="copy-text">Esra Leblebici</span>
+        <span class="copy-badge">İsim Kopyala</span>
+      </div>
 
-    <a class="btn" href="https://www.instagram.com/saloon.esra.leblebici_hair/" target="_blank">
-      Instagram (Hair) • @saloon.esra.leblebici_hair
-    </a>
-
-    <a class="btn" href="https://www.tiktok.com/@saloon.esra.leblebici" target="_blank">
-      TikTok
-    </a>
-
-    <div class="iban-box" onclick="copyIban()">
-      <div class="iban-title">IBAN BİLGİSİ (Kopyalamak İçin Dokunun)</div>
-      <div class="iban-name">Esra Leblebici</div>
-      <div class="iban-no" id="ibanText">TR82 0001 5001 5800 7354 6125 74</div>
-      <div class="copy-status" id="copyMsg">✓ IBAN Kopyalandı!</div>
+      <!-- IBAN Satırı -->
+      <div class="copy-item" onclick="kopyala('TR820001500158007354612574', this, 'IBAN Kopyalandı ✓')">
+        <span class="copy-text" style="font-size: 11.5px;">TR82 0001 5001 5800 7354 6125 74</span>
+        <span class="copy-badge">IBAN Kopyala</span>
+      </div>
     </div>
 
-    <div class="footer">
-      Powered by <a href="https://vesperacard.github.io/kart/vespera/" target="_blank">VESPERA</a>
-    </div>
+    <div class="footer">Powered by <span>VESPERA</span></div>
   </div>
 
   <script>
-    function copyIban() {
-      const iban = "TR820001500158007354612574";
-      navigator.clipboard.writeText(iban).then(() => {
-        const msg = document.getElementById("copyMsg");
-        msg.style.display = "block";
-        setTimeout(() => { msg.style.display = "none"; }, 2500);
+    function kopyala(metin, kutuElement, basariMesaji) {
+      navigator.clipboard.writeText(metin).then(() => {
+        const badge = kutuElement.querySelector('.copy-badge');
+        const eskiMetin = badge.innerText;
+
+        kutuElement.classList.add('copied');
+        badge.innerText = basariMesaji;
+
+        setTimeout(() => {
+          kutuElement.classList.remove('copied');
+          badge.innerText = eskiMetin;
+        }, 2000);
       });
     }
   </script>
+
 </body>
 </html>
