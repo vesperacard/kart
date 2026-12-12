@@ -68,7 +68,7 @@
       border: 1px solid #2a2a2a;
     }
 
-    /* Kesik Çizgili Yeni IBAN & İsim Kutusu */
+    /* Kesik Çizgili IBAN & İsim Kutusu */
     .iban-box {
       margin-top: 18px;
       border: 1px dashed #a8882c;
@@ -146,24 +146,26 @@
     <div class="title">SALOON ESRA LEBLEBİCİ</div>
     <div class="subtitle">Güzellik & Saç Tasarım</div>
 
-    <!-- Mevcut Google, WhatsApp ve TikTok Linklerini Buraya Ekle -->
-    <a href="#" class="btn btn-gold">★ Google'da Bizi Değerlendirin</a>
-    <a href="https://wa.me/905000000000" class="btn btn-dark">WhatsApp Randevu & İletişim</a>
+    <!-- 1. WhatsApp (Altın Vurgulu) -->
+    <a href="https://wa.me/905000000000" class="btn btn-gold">WhatsApp Randevu & İletişim</a>
+
+    <!-- 2. Sosyal Medya -->
     <a href="https://instagram.com/saloon.esra.leblebici" class="btn btn-dark">Instagram</a>
     <a href="https://instagram.com/saloon.esra.leblebici_hair" class="btn btn-dark">Instagram Hair</a>
     <a href="#" class="btn btn-dark">TikTok</a>
 
-    <!-- Ayrı Ayrı Kopyalanabilir IBAN Kutusu -->
+    <!-- 3. Google Değerlendirme -->
+    <a href="#" class="btn btn-dark">★ Google'da Bizi Değerlendirin</a>
+
+    <!-- 4. En Altta Ayrı Kopyalanabilir IBAN Kutusu -->
     <div class="iban-box">
       <div class="iban-header">IBAN BİLGİSİ (Kopyalamak İçin Dokunun)</div>
 
-      <!-- İsim Satırı -->
       <div class="copy-item" onclick="kopyala('Esra Leblebici', this, 'İsim Kopyalandı ✓')">
         <span class="copy-text">Esra Leblebici</span>
         <span class="copy-badge">İsim Kopyala</span>
       </div>
 
-      <!-- IBAN Satırı -->
       <div class="copy-item" onclick="kopyala('TR820001500158007354612574', this, 'IBAN Kopyalandı ✓')">
         <span class="copy-text" style="font-size: 11.5px;">TR82 0001 5001 5800 7354 6125 74</span>
         <span class="copy-badge">IBAN Kopyala</span>
