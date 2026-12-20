@@ -27,9 +27,9 @@
       background: linear-gradient(145deg, #161618, #101012);
       border: 1px solid rgba(212, 175, 55, 0.35);
       border-radius: 20px;
-      padding: 30px 24px;
+      padding: 30px 22px;
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
       text-align: center;
     }
@@ -64,9 +64,18 @@
       background-color: #1c1c20;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px;
-      padding: 16px 14px;
+      padding: 14px;
       margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       text-align: left;
+    }
+
+    .info-content {
+      min-width: 0;
+      flex: 1;
     }
 
     .label {
@@ -74,140 +83,29 @@
       text-transform: uppercase;
       letter-spacing: 1.2px;
       color: #d4af37;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .value {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       color: #f5f5f5;
       word-break: break-word;
-      letter-spacing: 0.5px;
-      line-height: 1.4;
+      letter-spacing: 0.4px;
+      line-height: 1.35;
     }
 
-    .btn {
-      width: 100%;
-      padding: 14px;
-      margin-top: 8px;
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 10px 14px;
       border: none;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 600;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
+      background: linear-gradient(135deg, #d4af37, #b89228);
+      color: #0b0b0c;
       transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #d4af37, #b89228);
-      color: #0b0b0c;
-    }
-
-    .btn-outline {
-      background-color: transparent;
-      color: #d4af37;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      margin-top: 10px;
-    }
-
-    .footer {
-      margin-top: 22px;
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      color: #6f6f78;
-      text-transform: uppercase;
-    }
-
-    .footer a {
-      color: #d4af37;
-      text-decoration: none;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background-color: #d4af37;
-      color: #0b0b0c;
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-  </style>
-  <script data-goatcounter="https://vesperacard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</head>
-<body>
-
-  <div class="card">
-    <div class="badge">IBAN BİLGİLERİ</div>
-    <div class="name">MEHMET NEDİM ZEYTİNOĞLU</div>
-    <div class="bank">Aktif Yatırım Bankası (N Kolay / 00157)</div>
-
-    <div class="info-box">
-      <div class="label">Alıcı Adı Soyadı</div>
-      <div class="value" id="recipient">MEHMET NEDİM ZEYTİNOĞLU</div>
-    </div>
-
-    <div class="info-box">
-      <div class="label">IBAN</div>
-      <div class="value" id="iban-display">TR97 0015 7000 0000 0122 4011 20</div>
-    </div>
-
-    <button class="btn btn-gold" onclick="copyText('TR970015700000000122401120', 'IBAN kopyalandı!')">
-      IBAN'ı Kopyala
-    </button>
-
-    <button class="btn btn-outline" onclick="copyText('MEHMET NEDİM ZEYTİNOĞLU', 'Alıcı adı kopyalandı!')">
-      Alıcı Adını Kopyala
-    </button>
-
-    <div class="footer">
-      Powered by <a href="https://vesperacard.github.io/kart/vespera/" target="_blank">VESPERA</a>
-    </div>
-  </div>
-
-  <div class="toast" id="toast">Kopyalandı!</div>
-
-  <script>
-    function copyText(text, message) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => showToast(message));
-      } else {
-        const temp = document.createElement("textarea");
-        temp.value = text;
-        temp.style.position = "fixed";
-        temp.style.opacity = "0";
-        document.body.appendChild(temp);
-        temp.focus();
-        temp.select();
-        document.execCommand("copy");
-        document.body.removeChild(temp);
-        showToast(message);
-      }
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2000);
-    }
-  </script>
-
-</body>
-</html>
+    .copy
