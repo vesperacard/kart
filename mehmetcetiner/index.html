@@ -14,229 +14,263 @@
     }
 
     body {
-      background-color: #0b0b0c;
-      color: #ffffff;
+      background-color: #09090a;
+      color: #f5f3ec;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px;
+      padding: 18px;
     }
 
-    .container {
+    .card {
       width: 100%;
       max-width: 420px;
-      background: #141416;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 20px;
-      padding: 28px 22px;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65);
+      background: linear-gradient(180deg, #131210 0%, #0d0d0e 100%);
+      border: 1px solid rgba(201, 162, 77, 0.42);
+      border-radius: 26px;
+      padding: 26px 20px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
 
-    .header {
+    .brand {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
-    .header h1 {
-      font-size: 20px;
-      letter-spacing: 1px;
-      color: #d4af37;
-      margin-bottom: 6px;
+    .brand-title {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: #d4af5a;
+      text-transform: uppercase;
     }
 
-    .header p {
-      font-size: 13px;
-      color: #a0a0a5;
+    .brand-sub {
+      margin-top: 6px;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #a9a496;
+      text-transform: uppercase;
     }
 
-    .iban-card {
-      background: #1c1c1f;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
+    .panel {
+      background: rgba(20, 19, 17, 0.92);
+      border: 1px solid rgba(201, 162, 77, 0.28);
+      border-radius: 18px;
+      padding: 16px 14px;
     }
 
-    .bank-header {
+    .panel-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      color: #d4af5a;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      padding-left: 2px;
     }
 
-    .bank-title {
-      font-size: 15px;
+    .copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #121213;
+      border: 1px solid rgba(201, 162, 77, 0.22);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.1s ease, background 0.2s ease;
+    }
+
+    .copy-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .copy-box:hover {
+      border-color: rgba(212, 175, 90, 0.65);
+      background: #171614;
+    }
+
+    .copy-box:active {
+      transform: scale(0.99);
+    }
+
+    .meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .label {
+      font-size: 10px;
       font-weight: 700;
+      letter-spacing: 1.4px;
+      color: #9e9888;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .value {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #f6f4ee;
+      word-break: break-word;
+      line-height: 1.35;
+    }
+
+    .iban-value {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 13.5px;
       letter-spacing: 0.4px;
     }
 
-    .akbank { color: #ff4d4f; }
-    .ziraat { color: #e53935; }
-
-    .badge {
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 20px;
-      background: rgba(212, 175, 55, 0.12);
-      color: #d4af37;
-      border: 1px solid rgba(212, 175, 55, 0.25);
-    }
-
-    .owner {
-      font-size: 12px;
-      color: #b5b5bb;
-      margin-bottom: 8px;
-    }
-
-    .iban-box {
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      font-size: 14px;
-      font-weight: 600;
-      color: #ffffff;
-      background: #111113;
-      padding: 12px;
+    .copy-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      text-align: center;
-      letter-spacing: 0.5px;
-      margin-bottom: 12px;
-      user-select: all;
-    }
-
-    .btn-group {
+      border: 1px solid rgba(212, 175, 90, 0.32);
+      background: rgba(212, 175, 90, 0.08);
+      color: #d4af5a;
       display: flex;
-      gap: 8px;
+      align-items: center;
+      justify-content: center;
     }
 
-    button {
-      flex: 1;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.1s ease, opacity 0.2s ease;
-    }
-
-    button:active {
-      transform: scale(0.97);
-    }
-
-    .btn-copy {
-      background: #d4af37;
-      color: #0b0b0c;
-    }
-
-    .btn-name {
-      background: #2a2a2f;
-      color: #e4e4e7;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .copy-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
     }
 
     .footer {
       text-align: center;
-      margin-top: 18px;
+      margin-top: 20px;
       font-size: 11px;
-      color: #66666d;
-      letter-spacing: 0.5px;
-    }
-
-    .footer a {
-      color: #d4af37;
-      text-decoration: none;
+      letter-spacing: 2.5px;
+      color: #9a9588;
+      text-transform: uppercase;
     }
 
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 22px;
       left: 50%;
-      transform: translateX(-50%);
-      background: #d4af37;
+      transform: translateX(-50%) translateY(10px);
+      background: #d4af5a;
       color: #0b0b0c;
-      padding: 10px 20px;
-      border-radius: 30px;
       font-size: 13px;
       font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      z-index: 99;
     }
 
     .toast.show {
       opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-
-  <div class="container">
-    <div class="header">
-      <h1>MEHMET ÇETİNER</h1>
-      <p>Banka seçip tek tıkla kopyalayabilirsiniz.</p>
+  <main class="card">
+    <div class="brand">
+      <div class="brand-title">MEHMET ÇETİNER</div>
+      <div class="brand-sub">ÖDEME &amp; IBAN BİLGİLERİ</div>
     </div>
 
-    <!-- AKBANK -->
-    <div class="iban-card">
-      <div class="bank-header">
-        <span class="bank-title akbank">AKBANK</span>
-        <span class="badge">TRY</span>
+    <section class="panel" aria-label="Ödeme ve IBAN Bilgileri">
+      <div class="panel-header">
+        <span>🏛️</span>
+        <span>ÖDEME / IBAN BİLGİLERİ</span>
       </div>
-      <div class="owner">Alıcı: MEHMET ÇETİNER</div>
-      <div class="iban-box">TR90 0004 6000 7488 8000 0078 18</div>
-      <div class="btn-group">
-        <button class="btn-copy" onclick="copyText('TR900004600074888000007818', 'Akbank IBAN kopyalandı!')">IBAN Kopyala</button>
-        <button class="btn-name" onclick="copyText('MEHMET ÇETİNER', 'Alıcı adı kopyalandı!')">Adı Kopyala</button>
-      </div>
-    </div>
 
-    <!-- ZİRAAT BANKASI -->
-    <div class="iban-card">
-      <div class="bank-header">
-        <span class="bank-title ziraat">ZİRAAT BANKASI</span>
-        <span class="badge">TRY</span>
+      <!-- ALICI ADI -->
+      <div class="copy-box" onclick="copyValue('MEHMET ÇETİNER', 'Alıcı adı kopyalandı')">
+        <div class="meta">
+          <div class="label">ALICI ADI</div>
+          <div class="value">MEHMET ÇETİNER</div>
+        </div>
+        <div class="copy-icon" aria-label="Kopyala">
+          <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+        </div>
       </div>
-      <div class="owner">Alıcı: MEHMET ÇETİNER</div>
-      <div class="iban-box">TR35 0001 0017 8267 8732 3050 02</div>
-      <div class="btn-group">
-        <button class="btn-copy" onclick="copyText('TR350001001782678732305002', 'Ziraat IBAN kopyalandı!')">IBAN Kopyala</button>
-        <button class="btn-name" onclick="copyText('MEHMET ÇETİNER', 'Alıcı adı kopyalandı!')">Adı Kopyala</button>
+
+      <!-- AKBANK IBAN -->
+      <div class="copy-box" onclick="copyValue('TR900004600074888000007818', 'Akbank IBAN kopyalandı')">
+        <div class="meta">
+          <div class="label">AKBANK IBAN</div>
+          <div class="value iban-value">TR90 0004 6000 7488 8000 0078 18</div>
+        </div>
+        <div class="copy-icon" aria-label="Akbank IBAN kopyala">
+          <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+        </div>
       </div>
-    </div>
 
-    <div class="footer">
-      Powered by <a href="https://instagram.com/vesperacard" target="_blank">VESPERA</a>
-    </div>
-  </div>
+      <!-- ZİRAAT BANKASI IBAN -->
+      <div class="copy-box" onclick="copyValue('TR350001001782678732305002', 'Ziraat Bankası IBAN kopyalandı')">
+        <div class="meta">
+          <div class="label">ZİRAAT BANKASI IBAN</div>
+          <div class="value iban-value">TR35 0001 0017 8267 8732 3050 02</div>
+        </div>
+        <div class="copy-icon" aria-label="Ziraat Bankası IBAN kopyala">
+          <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+        </div>
+      </div>
+    </section>
 
-  <div id="toast" class="toast">Kopyalandı!</div>
+    <div class="footer">VESPERA NFC</div>
+  </main>
+
+  <div id="toast" class="toast">Kopyalandı</div>
 
   <script>
-    function copyText(text, message) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => showToast(message));
-      } else {
-        const temp = document.createElement("textarea");
-        temp.value = text;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        document.body.removeChild(temp);
-        showToast(message);
-      }
-    }
-
     function showToast(msg) {
       const toast = document.getElementById("toast");
       toast.textContent = msg;
       toast.classList.add("show");
-      setTimeout(() => {
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
         toast.classList.remove("show");
-      }, 2000);
+      }, 1800);
+    }
+
+    function copyValue(text, msg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(msg))
+          .catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(msg);
+      } catch (e) {
+        showToast("Kopyalanamadı, basılı tutun");
+      }
+      document.body.removeChild(ta);
     }
   </script>
-
 </body>
 </html>
