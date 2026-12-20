@@ -108,4 +108,119 @@
       transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
-    .copy
+    .copy-btn:active {
+      transform: scale(0.96);
+    }
+
+    .footer {
+      margin-top: 22px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: #6f6f78;
+      text-transform: uppercase;
+    }
+
+    .footer a {
+      color: #d4af37;
+      text-decoration: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #d4af37;
+      color: #0b0b0c;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+  <script data-goatcounter="https://vesperacard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+  <div class="card">
+    <div class="badge">IBAN BİLGİLERİ</div>
+    <div class="name">MEHMET NEDİM ZEYTİNOĞLU</div>
+    <div class="bank">Aktif Yatırım Bankası (N Kolay / 00157)</div>
+
+    <div class="info-box">
+      <div class="info-content">
+        <div class="label">Alıcı Adı Soyadı</div>
+        <div class="value">MEHMET NEDİM ZEYTİNOĞLU</div>
+      </div>
+      <button class="copy-btn" type="button" onclick="copyText('MEHMET NEDİM ZEYTİNOĞLU', 'Alıcı adı kopyalandı!')">
+        Kopyala
+      </button>
+    </div>
+
+    <div class="info-box">
+      <div class="info-content">
+        <div class="label">IBAN</div>
+        <div class="value">TR97 0015 7000 0000 0122 4011 20</div>
+      </div>
+      <button class="copy-btn" type="button" onclick="copyText('TR970015700000000122401120', 'IBAN kopyalandı!')">
+        Kopyala
+      </button>
+    </div>
+
+    <div class="footer">
+      Powered by <a href="https://vesperacard.github.io/kart/vespera/" target="_blank" rel="noopener">VESPERA</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Kopyalandı!</div>
+
+  <script>
+    function copyText(text, message) {
+      const fallbackCopy = () => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        showToast(ok ? message : "Kopyalanamadı, basılı tutun");
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(message)).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+  </script>
+
+</body>
+</html>
