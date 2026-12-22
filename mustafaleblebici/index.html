@@ -91,7 +91,7 @@
             display: flex;
             flex-direction: column;
             gap: 13px;
-            margin-bottom: 24px;
+            margin-bottom: 16px;
         }
 
         .btn {
@@ -110,6 +110,8 @@
             font-weight: 500;
             letter-spacing: 0.5px;
             transition: all 0.25s ease;
+            font-family: 'Montserrat', sans-serif;
+            cursor: pointer;
         }
 
         .btn i {
@@ -127,6 +129,47 @@
 
         .btn:hover i {
             transform: scale(1.1);
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #111;
+            border: none;
+            font-weight: 600;
+            padding: 14px 12px;
+            font-size: 13px;
+        }
+
+        .btn-gold i {
+            color: #111;
+            font-size: 16px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            font-weight: 600;
+            padding: 14px 12px;
+            font-size: 13px;
+        }
+
+        .btn-outline i {
+            font-size: 16px;
+        }
+
+        .save-note {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-bottom: 18px;
         }
 
         .bank-box {
@@ -264,6 +307,18 @@
             </a>
         </div>
 
+        <div class="actions">
+            <button type="button" onclick="rehbereKaydet()" class="btn btn-gold">
+                <i class="fa-solid fa-address-card"></i>
+                <span>Rehbere Kaydet</span>
+            </button>
+            <button type="button" onclick="bilgiPaylas()" class="btn btn-outline">
+                <i class="fa-solid fa-share-nodes"></i>
+                <span>Paylaş</span>
+            </button>
+        </div>
+        <p class="save-note">İnen dosyada İçe aktar / Kişi ekle deyin</p>
+
         <div class="bank-box">
             <div class="bank-header">
                 <i class="fa-solid fa-building-columns"></i>
@@ -293,6 +348,49 @@
     <div id="toast">Kopyalandı</div>
 
     <script>
+        function rehbereKaydet() {
+            const vcard = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "N:Leblebici;Mustafa;;;",
+                "FN:Mustafa Leblebici",
+                "TEL;TYPE=CELL,VOICE:+905355187532",
+                "URL:https://www.instagram.com/mustafa.leblebicii",
+                "NOTE:Instagram: @mustafa.leblebicii | IBAN: TR37 0006 7010 0000 0046 4718 41",
+                "END:VCARD"
+            ].join("\n");
+
+            const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Mustafa-Leblebici.vcf";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Rehber dosyası indirildi");
+        }
+
+        function bilgiPaylas() {
+            const metin =
+                "Mustafa Leblebici - Dijital Kartvizit\n" +
+                "WhatsApp: https://wa.me/905355187532\n" +
+                "Instagram: https://www.instagram.com/mustafa.leblebicii\n" +
+                "IBAN: TR37 0006 7010 0000 0046 4718 41\n" +
+                "Kartvizit: " + window.location.href;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: "MUSTAFA LEBLEBİCİ",
+                    text: metin,
+                    url: window.location.href
+                });
+            } else {
+                copyText(metin, "Bilgiler kopyalandı");
+            }
+        }
+
         function copyText(text, message) {
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(text).then(() => showToast(message));
