@@ -91,7 +91,7 @@
             display: flex;
             flex-direction: column;
             gap: 13px;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
 
         .btn {
@@ -131,53 +131,13 @@
             transform: scale(1.1);
         }
 
-        .actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 8px;
-        }
-
-        .btn-gold {
-            background: linear-gradient(135deg, var(--gold), var(--gold-light));
-            color: #111;
-            border: none;
-            font-weight: 600;
-            padding: 14px 12px;
-            font-size: 13px;
-        }
-
-        .btn-gold i {
-            color: #111;
-            font-size: 16px;
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--gold);
-            border: 1px solid var(--gold);
-            font-weight: 600;
-            padding: 14px 12px;
-            font-size: 13px;
-        }
-
-        .btn-outline i {
-            font-size: 16px;
-        }
-
-        .save-note {
-            font-size: 11px;
-            color: var(--text-muted);
-            line-height: 1.4;
-            margin-bottom: 18px;
-        }
-
         .bank-box {
             background: rgba(0, 0, 0, 0.45);
             border: 1px solid var(--gold-border);
             border-radius: 16px;
             padding: 18px 16px;
             text-align: left;
+            margin-bottom: 16px;
         }
 
         .bank-header {
@@ -249,6 +209,46 @@
             padding: 6px;
         }
 
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #111;
+            border: none;
+            font-weight: 600;
+            padding: 14px 12px;
+            font-size: 13px;
+        }
+
+        .btn-gold i {
+            color: #111;
+            font-size: 16px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            font-weight: 600;
+            padding: 14px 12px;
+            font-size: 13px;
+        }
+
+        .btn-outline i {
+            font-size: 16px;
+        }
+
+        .save-note {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
         .footer {
             margin-top: 24px;
             font-size: 11px;
@@ -307,18 +307,6 @@
             </a>
         </div>
 
-        <div class="actions">
-            <button type="button" onclick="rehbereKaydet()" class="btn btn-gold">
-                <i class="fa-solid fa-address-card"></i>
-                <span>Rehbere Kaydet</span>
-            </button>
-            <button type="button" onclick="bilgiPaylas()" class="btn btn-outline">
-                <i class="fa-solid fa-share-nodes"></i>
-                <span>Paylaş</span>
-            </button>
-        </div>
-        <p class="save-note">İnen dosyada İçe aktar / Kişi ekle deyin</p>
-
         <div class="bank-box">
             <div class="bank-header">
                 <i class="fa-solid fa-building-columns"></i>
@@ -341,6 +329,18 @@
                 <i class="fa-regular fa-copy copy-icon"></i>
             </div>
         </div>
+
+        <div class="actions">
+            <button type="button" onclick="rehbereKaydet()" class="btn btn-gold">
+                <i class="fa-solid fa-address-card"></i>
+                <span>Rehbere Kaydet</span>
+            </button>
+            <button type="button" onclick="bilgiPaylas()" class="btn btn-outline">
+                <i class="fa-solid fa-share-nodes"></i>
+                <span>Paylaş</span>
+            </button>
+        </div>
+        <p class="save-note">İnen dosyada İçe aktar / Kişi ekle deyin</p>
 
         <div class="footer">POWERED BY <a href="https://vesperacard.github.io/kart/vespera/" target="_blank" rel="noopener">VESPERA</a></div>
     </div>
