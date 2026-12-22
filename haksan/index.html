@@ -93,7 +93,7 @@
             display: flex;
             flex-direction: column;
             gap: 14px;
-            margin-bottom: 10px;
+            margin-bottom: 14px;
         }
 
         .btn {
@@ -112,6 +112,8 @@
             font-weight: 500;
             letter-spacing: 0.5px;
             transition: all 0.25s ease;
+            font-family: 'Montserrat', sans-serif;
+            cursor: pointer;
         }
 
         .btn i {
@@ -129,6 +131,40 @@
 
         .btn:hover i {
             transform: scale(1.1);
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #111;
+            border: none;
+            font-weight: 600;
+            padding: 14px 12px;
+            font-size: 13px;
+        }
+
+        .btn-gold i {
+            color: #111;
+            font-size: 16px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            font-weight: 600;
+            padding: 14px 12px;
+            font-size: 13px;
+        }
+
+        .btn-outline i {
+            font-size: 16px;
         }
 
         .footer {
@@ -151,7 +187,7 @@
             <img src="image.png" alt="HAKSAN DOĞAL GIDA">
         </div>
         <h1>HAKSAN DOĞAL GIDA</h1>
-        <p class="subtitle">İthalat & İhracat</p>
+        <p class="subtitle">İthalat &amp; İhracat</p>
 
         <div class="links">
             <a href="https://wa.me/905068241905" target="_blank" rel="noopener" class="btn">
@@ -175,8 +211,66 @@
             </a>
         </div>
 
+        <div class="actions">
+            <button type="button" onclick="rehbereKaydet()" class="btn btn-gold">
+                <i class="fa-solid fa-address-card"></i>
+                <span>Rehbere Kaydet</span>
+            </button>
+            <button type="button" onclick="bilgiPaylas()" class="btn btn-outline">
+                <i class="fa-solid fa-share-nodes"></i>
+                <span>Paylaş</span>
+            </button>
+        </div>
+
         <div class="footer">POWERED BY <a href="https://vesperacard.github.io/kart/vespera/" target="_blank" rel="noopener">VESPERA</a></div>
     </div>
+
+    <script>
+        function rehbereKaydet() {
+            const vcard = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "N:Sade;Hasan;;;",
+                "FN:Hasan Sade - Haksan Doğal Gıda",
+                "ORG:Haksan Doğal Gıda Tic. Ltd. Şti.",
+                "TITLE:İthalat & İhracat",
+                "TEL;TYPE=WORK,VOICE:+905068241905",
+                "URL:https://haksandogal.com",
+                "ADR;TYPE=WORK:;;Yeni Mah. İsmet İnönü Blv. No:66 Kat:10 İç Kapı No:19;Akdeniz;Mersin;;Türkiye",
+                "NOTE:Instagram: @haksandogal",
+                "END:VCARD"
+            ].join("\n");
+
+            const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Haksan-Dogal-Gida-Hasan-Sade.vcf";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function bilgiPaylas() {
+            const metin =
+                "Haksan Doğal Gıda - İthalat & İhracat\n" +
+                "Tel: 0506 824 19 05\n" +
+                "Web: https://haksandogal.com\n" +
+                "Konum: Prestij Plaza, Yeni Mah. İsmet İnönü Blv. No:66 Kat:10 Akdeniz / Mersin\n" +
+                "Kartvizit: " + window.location.href;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: "HAKSAN DOĞAL GIDA",
+                    text: metin,
+                    url: window.location.href
+                });
+            } else {
+                window.open("https://wa.me/?text=" + encodeURIComponent(metin), "_blank");
+            }
+        }
+    </script>
 
 </body>
 </html>
