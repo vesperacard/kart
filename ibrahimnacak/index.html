@@ -40,7 +40,7 @@
       background: linear-gradient(160deg, #17171a 0%, var(--card) 100%);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 28px 22px;
+      padding: 32px 22px 24px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(212, 175, 55, 0.08);
     }
 
@@ -66,7 +66,7 @@
       text-align: center;
       font-size: 13px;
       color: var(--muted);
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .field {
@@ -74,7 +74,7 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px;
       padding: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .label {
@@ -129,26 +129,8 @@
       color: #052e16;
     }
 
-    .copy-all-btn {
-      width: 100%;
-      margin-top: 8px;
-      background: transparent;
-      color: var(--gold-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    .copy-all-btn:hover {
-      background: rgba(212, 175, 55, 0.08);
-    }
-
     .footer {
-      margin-top: 22px;
+      margin-top: 24px;
       text-align: center;
       font-size: 11px;
       color: var(--muted);
@@ -183,10 +165,6 @@
       </div>
     </div>
 
-    <button class="copy-all-btn" onclick="copyText('İBRAHİM NACAK\nTR83 0001 0017 8274 7598 4350 02', this, 'Tüm Bilgiler Kopyalandı')">
-      Ad Soyad + IBAN Birlikte Kopyala
-    </button>
-
     <div class="footer">
       Powered by <span>Vespera</span>
     </div>
@@ -207,11 +185,11 @@
       document.body.removeChild(ta);
     }
 
-    function copyText(text, btn, customLabel) {
+    function copyText(text, btn) {
       const original = btn.innerText;
       const done = () => {
         btn.classList.add('copied');
-        btn.innerText = customLabel || 'Kopyalandı';
+        btn.innerText = 'Kopyalandı';
         setTimeout(() => {
           btn.classList.remove('copied');
           btn.innerText = original;
