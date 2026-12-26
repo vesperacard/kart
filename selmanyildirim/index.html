@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selman Yıldırım | IBAN Bilgileri</title>
+  <script data-goatcounter="https://vesperacard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1b1710 0%, #090909 65%);
+      color: #f5efe6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(145deg, #141210, #0c0b0a);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 22px;
+      padding: 26px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 25px rgba(212, 175, 55, 0.08);
+    }
+
+    .brand {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: #d4af37;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      opacity: 0.9;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: #b5a992;
+    }
+
+    .recipient-box {
+      background: rgba(212, 175, 55, 0.07);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .recipient-label {
+      font-size: 11px;
+      color: #d4af37;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+
+    .recipient-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .bank-card {
+      background: #161411;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .bank-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .bank-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #d4af37;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .iban-text {
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      color: #f3ede2;
+      letter-spacing: 0.4px;
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+
+    .btn-copy {
+      background: linear-gradient(135deg, #d4af37, #b58c24);
+      color: #0b0a08;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-copy:active {
+      transform: scale(0.97);
+    }
+
+    .btn-copy.full {
+      width: 100%;
+    }
+
+    .btn-copy.copied {
+      background: linear-gradient(135deg, #2e7d32, #1b5e20);
+      color: #ffffff;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 11px;
+      color: #7e7565;
+      letter-spacing: 1px;
+    }
+
+    .footer span {
+      color: #d4af37;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">VESPERA</div>
+    <div class="header">
+      <h1>Selman Yıldırım</h1>
+      <p>Banka Hesap &amp; IBAN Bilgileri</p>
+    </div>
+
+    <div class="recipient-box">
+      <div>
+        <div class="recipient-label">Alıcı Adı</div>
+        <div class="recipient-name">Selman Yıldırım</div>
+      </div>
+      <button class="btn-copy" onclick="copyText('Selman Yıldırım', this)">İsmi Kopyala</button>
+    </div>
+
+    <div class="bank-card">
+      <div class="bank-top">
+        <div class="bank-name">İş Bankası</div>
+      </div>
+      <div class="iban-text">TR46 0006 4000 0016 6212 5036 16</div>
+      <button class="btn-copy full" onclick="copyText('TR460006400000166212503616', this)">IBAN Kopyala</button>
+    </div>
+
+    <div class="bank-card">
+      <div class="bank-top">
+        <div class="bank-name">QNB Finansbank</div>
+      </div>
+      <div class="iban-text">TR95 0011 1000 0000 0035 3429 79</div>
+      <button class="btn-copy full" onclick="copyText('TR950011100000000035342979', this)">IBAN Kopyala</button>
+    </div>
+
+    <div class="bank-card">
+      <div class="bank-top">
+        <div class="bank-name">Garanti Bankası</div>
+      </div>
+      <div class="iban-text">TR59 0006 2001 5180 0006 6888 52</div>
+      <button class="btn-copy full" onclick="copyText('TR590006200151800006688852', this)">IBAN Kopyala</button>
+    </div>
+
+    <div class="bank-card">
+      <div class="bank-top">
+        <div class="bank-name">Akbank</div>
+      </div>
+      <div class="iban-text">TR98 0004 6000 7488 8000 2996 44</div>
+      <button class="btn-copy full" onclick="copyText('TR980004600074888000299644', this)">IBAN Kopyala</button>
+    </div>
+
+    <div class="bank-card">
+      <div class="bank-top">
+        <div class="bank-name">Vakıfbank</div>
+      </div>
+      <div class="iban-text">TR48 0001 5001 5800 7327 7290 54</div>
+      <button class="btn-copy full" onclick="copyText('TR480001500158007327729054', this)">IBAN Kopyala</button>
+    </div>
+
+    <div class="footer">Powered by <span>VESPERA</span> NFC Card</div>
+  </div>
+
+  <script>
+    function copyText(text, btn) {
+      const originalText = btn.textContent;
+
+      function markCopied() {
+        btn.textContent = "Kopyalandı ✓";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.remove("copied");
+        }, 1800);
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
+      } else {
+        fallbackCopy(text, markCopied);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        callback();
+      } catch (e) {
+        alert("Kopyalanamadı, lütfen manuel kopyalayın: " + text);
+      }
+      document.body.removeChild(textarea);
+    }
+  </script>
+</body>
+</html>
