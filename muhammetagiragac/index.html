@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammet Ağırağaç — IBAN | VESPERA</title>
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --card: #141418;
+      --border: rgba(212, 175, 55, 0.35);
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --text: #f5f3ec;
+      --muted: #a6a193;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #1b1811 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .row-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .value-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .value {
+      font-size: 14px;
+      font-weight: 600;
+      word-break: break-all;
+      font-variant-numeric: tabular-nums;
+    }
+    button {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:active { transform: scale(0.98); }
+    .toast {
+      min-height: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--gold);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <span>VESPERA</span>
+      <span>IBAN</span>
+    </div>
+
+    <div class="row-box">
+      <div class="label">Alıcı Adı Soyadı</div>
+      <div class="value-line">
+        <div class="value" id="recipient">Muhammet Ağırağaç</div>
+        <button type="button" onclick="copyText('Muhammet Ağırağaç', 'Alıcı adı kopyalandı')">Kopyala</button>
+      </div>
+    </div>
+
+    <div class="row-box">
+      <div class="label">Ziraat Bankası IBAN</div>
+      <div class="value-line">
+        <div class="value" id="iban-ziraat">TR75 0001 0023 2579 1521 7050 11</div>
+        <button type="button" onclick="copyText('TR750001002325791521705011', 'Ziraat IBAN kopyalandı')">Kopyala</button>
+      </div>
+    </div>
+
+    <div class="row-box">
+      <div class="label">Yapı Kredi IBAN</div>
+      <div class="value-line">
+        <div class="value" id="iban-ykb">TR02 0006 7010 0000 0032 3471 37</div>
+        <button type="button" onclick="copyText('TR020006701000000032347137', 'Yapı Kredi IBAN kopyalandı')">Kopyala</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </main>
+
+  <script>
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyText(text, message) {
+      const toast = document.getElementById('toast');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          toast.textContent = message;
+        }).catch(() => {
+          fallbackCopy(text);
+          toast.textContent = message;
+        });
+      } else {
+        fallbackCopy(text);
+        toast.textContent = message;
+      }
+    }
+  </script>
+
+  <script data-goatcounter="https://vesperacard.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
